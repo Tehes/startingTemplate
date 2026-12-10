@@ -13,6 +13,8 @@ It is binding. When in doubt, choose the most conservative option and change les
 - **Vanilla first**\
   Plain HTML, CSS, and JavaScript. No frameworks.
 
+- Prefer native browser functionality over custom implementations.
+
 - **Pragmatic over clever**\
   No academic abstractions. No overengineering.
 
