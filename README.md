@@ -135,7 +135,7 @@ up correctly:
      "sizes": "180x180"
     }
    ],
-   "start_url": "index.html",
+   "start_url": "./",
    "background_color": "#eee",
    "display": "standalone",
    "theme_color": "#eee"
