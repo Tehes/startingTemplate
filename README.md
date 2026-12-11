@@ -142,6 +142,10 @@ up correctly:
   }
   ```
 
+  With `"start_url": "./"`, the installed PWA opens the directory containing `manifest.json`.
+  This works at the domain root and in a GitHub Pages project subdirectory. Opening the website
+  at the same URL lets both reuse the same Service Worker cache entry when they share browser storage.
+
 - **Service Worker**: In `js/app.js`, set `USE_SERVICE_WORKER` to `true` and define
   `SERVICE_WORKER_VERSION`. The browser-side registration and cleanup logic lives in
   `js/service-worker-registration.js`. The Service Worker will be registered with a versioned URL
