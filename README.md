@@ -7,8 +7,8 @@ design, caching for offline support (if used as a PWA), and basic asset manageme
 ## Features
 
 - **Responsive Design**: Includes styles and meta tags for mobile compatibility.
-- **Service Worker** (PWA mode): Cache‑first + Stale‑While‑Revalidate strategy; works offline after
-  the first online visit.
+- **Service Worker** (PWA mode): Cache‑first + Stale‑While‑Revalidate strategy. Cached resources
+  are available offline.
 - **PWA Manifest** (PWA mode): A manifest file for adding the app to home screens on mobile devices.
 - **Deno Lint & Format**: The included `deno.json` sets up `deno lint` (recommended rules) and
   `deno fmt` (tabs, 4‑space tab width, 100 char max line length, semicolons).
@@ -33,7 +33,7 @@ This template optionally supports server-side or edge endpoints using **Deno Dep
 │   └── style.css      # Base styles, responsive design, dark mode support
 ├── js/
 │   ├── app.js         # Main JavaScript, includes initialization and SW configuration
-│   └── service-worker-registration.js # Browser-side SW registration and cleanup
+│   └── service-worker-manager.js # Browser-side SW registration and cleanup
 ├── api/
 │   └── main.js        # Optional server-side endpoints (Deno Deploy)
 ├── data/              # Optional static data (JSON, lookups, seeds)
@@ -73,7 +73,7 @@ removed or commented out:
 - **Service Worker**: You don't need a service worker. In `js/app.js`, set `USE_SERVICE_WORKER` to
   `false` to ensure that no service worker is registered and that any previously registered service
   worker is unregistered. The registration and cleanup logic itself lives in
-  `js/service-worker-registration.js`:
+  `js/service-worker-manager.js`:
 
   ```javascript
   const USE_SERVICE_WORKER = false;
@@ -146,18 +146,19 @@ up correctly:
   This works at the domain root and in a GitHub Pages project subdirectory. Opening the website
   at the same URL lets both reuse the same Service Worker cache entry when they share browser storage.
 
-- **Service Worker**: In `js/app.js`, set `USE_SERVICE_WORKER` to `true` and define
-  `SERVICE_WORKER_VERSION`. The browser-side registration and cleanup logic lives in
-  `js/service-worker-registration.js`. The Service Worker will be registered with a versioned URL
-  like `service-worker.js?v=...`, ensuring that updates are always detected by the browser:
+- **Service Worker**: In `js/app.js`, set `USE_SERVICE_WORKER` to `true` and enable
+  `AUTO_RELOAD_ON_SW_UPDATE` only if a reload is safe at any time. The browser-side registration
+  and cleanup logic lives in `js/service-worker-manager.js`, which registers `service-worker.js`
+  at a fixed URL.
 
   ```javascript
   const USE_SERVICE_WORKER = true;
-  const SERVICE_WORKER_VERSION = "2026-03-12-v1";
+  const AUTO_RELOAD_ON_SW_UPDATE = false;
   ```
 
-- **Cache Naming**: The Service Worker extracts the `v` parameter from its registration URL and uses
-  it to generate a versioned cache name. You don't need to change `CACHE_NAME` manually.
+- **Cache Naming**: The Service Worker uses `VERSION` in `service-worker.js` to generate a versioned
+  cache name. Update `VERSION` for each release using the format `YYYY-MM-DD-vN`.
+  You don't need to change `CACHE_NAME` manually.
 
 - **Meta Tags**: Ensure the PWA-specific meta tags are included in your `index.html` for mobile
   compatibility and PWA installation:

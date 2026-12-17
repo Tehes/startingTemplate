@@ -2,14 +2,13 @@
 Imports
 ---------------------------------------------------------------------------------------------------*/
 
-import { initServiceWorker } from "./service-worker-registration.js";
+import { initServiceWorker } from "./service-worker-manager.js";
 
 /* --------------------------------------------------------------------------------------------------
 Variables
 ---------------------------------------------------------------------------------------------------*/
 const USE_SERVICE_WORKER = false; // enable or disable SW for this project
-const SERVICE_WORKER_VERSION = "2026-03-12-v1"; // bump to force new SW and new cache
-const AUTO_RELOAD_ON_SW_UPDATE = true; // reload page once after an update
+const AUTO_RELOAD_ON_SW_UPDATE = false; // let the app choose when to reload
 
 /* --------------------------------------------------------------------------------------------------
 functions
@@ -24,7 +23,6 @@ function init() {
 
 	initServiceWorker({
 		useServiceWorker: USE_SERVICE_WORKER,
-		serviceWorkerVersion: SERVICE_WORKER_VERSION,
 		autoReloadOnSwUpdate: AUTO_RELOAD_ON_SW_UPDATE,
 	});
 }
