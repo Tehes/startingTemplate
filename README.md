@@ -12,7 +12,8 @@ design, caching for offline support (if used as a PWA), and basic asset manageme
 - **PWA Manifest** (PWA mode): A manifest file for adding the app to home screens on mobile devices.
 - **Deno Lint & Format**: The included `deno.json` sets up `deno lint` (recommended rules) and
   `deno fmt` (tabs, 4‑space tab width, 100 char max line length, semicolons).
-- **Favicons**: The template includes an SVG favicon and a 180×180 PNG for the iOS Home Screen.
+- **Icons**: The template includes separate SVG placeholders for the browser favicon and app icon,
+  plus two PNG sizes of the app icon.
 
 ## Optional: Server-side Endpoints via Deno Deploy
 
@@ -123,14 +124,21 @@ up correctly:
    "description": "A brief description of My Application.",
    "icons": [
     {
-     "src": "icons/favicon.svg",
+     "src": "icons/app-icon.svg",
      "type": "image/svg+xml",
-     "sizes": "any"
+     "sizes": "any",
+     "purpose": "any maskable"
     },
     {
-     "src": "icons/180x180.png",
+     "src": "icons/192x192.png",
      "type": "image/png",
-     "sizes": "180x180"
+     "sizes": "192x192"
+    },
+    {
+     "src": "icons/512x512.png",
+     "type": "image/png",
+     "sizes": "512x512",
+     "purpose": "any maskable"
     }
    ],
    "start_url": "./",
@@ -208,25 +216,23 @@ both light and dark modes:
 
 Feel free to modify the styles to match your branding.
 
-### Favicons
+### Favicons and app icons
 
-Replace the two placeholders in `icons/` with your own artwork. Both files are also listed in
-`manifest.json`.
+Replace the four transparent placeholders in `icons/` with your own artwork before publishing.
 
-| File          | Type / Size | Purpose                                |
-| ------------- | ----------- | -------------------------------------- |
-| `favicon.svg` | SVG, any    | Browser favicon                        |
-| `180x180.png` | PNG 180×180 | `apple-touch-icon` on iOS              |
+| File           | Size     | Used for                                 | Manifest purpose |
+| -------------- | -------- | ---------------------------------------- | ---------------- |
+| `favicon.svg`  | Scalable | Browser tabs and bookmarks               | —                |
+| `app-icon.svg` | Scalable | Home screens and app launchers           | `any maskable`   |
+| `192x192.png`  | 192×192  | Apple touch icon on iPhone and iPad, PWA | `any` (default)  |
+| `512x512.png`  | 512×512  | Home screens and app launchers           | `any maskable`   |
 
-`index.html` references both files:
+#### Icon links in `index.html`
 
 ```html
-<link rel="apple-touch-icon" href="icons/180x180.png" />
+<link rel="apple-touch-icon" href="icons/192x192.png" />
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 ```
-
-Chrome, Edge, Firefox and [Safari 26 or later](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/)
-support SVG favicons. Add a PNG favicon fallback if you need to support older versions of Safari.
 
 ### .nojekyll
 
