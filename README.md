@@ -12,9 +12,7 @@ design, caching for offline support (if used as a PWA), and basic asset manageme
 - **PWA Manifest** (PWA mode): A manifest file for adding the app to home screens on mobile devices.
 - **Deno Lint & Format**: The included `deno.json` sets up `deno lint` (recommended rules) and
   `deno fmt` (tabs, 4‑space tab width, 100 char max line length, semicolons).
-- **Favicons**: Ready‑to‑use SVG (`favicon.svg`) and PNG (`180x180.png`) favicons are included. All
-  modern browsers already render SVG favicons; Safari follows in autumn 2025 with iOS 26, so a PNG
-  fallback remains essential.
+- **Favicons**: The template includes an SVG favicon and a 180×180 PNG for the iOS Home Screen.
 
 ## Optional: Server-side Endpoints via Deno Deploy
 
@@ -212,23 +210,23 @@ Feel free to modify the styles to match your branding.
 
 ### Favicons
 
-The template already ships with two optimized favicon formats stored in `icons/`:
+Replace the two placeholders in `icons/` with your own artwork. Both files are also listed in
+`manifest.json`.
 
-| File          | Type / Size | Purpose                                                                                      |
-| ------------- | ----------- | -------------------------------------------------------------------------------------------- |
-| `favicon.svg` | SVG, any    | Primary favicon for browsers with SVG support (Chrome, Firefox, Edge, Android Browser, etc.) |
-| `180x180.png` | PNG 180×180 | Fallback for current Safari versions and used as `apple-touch-icon` on iOS                   |
+| File          | Type / Size | Purpose                                |
+| ------------- | ----------- | -------------------------------------- |
+| `favicon.svg` | SVG, any    | Browser favicon                        |
+| `180x180.png` | PNG 180×180 | `apple-touch-icon` on iOS              |
 
-Reference both in `index.html` to ensure maximum compatibility:
+`index.html` references both files:
 
 ```html
-<link rel="shortcut icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="shortcut icon" href="icons/favicon.png">
-<link rel="apple-touch-icon" href="icons/180x180.png">
+<link rel="apple-touch-icon" href="icons/180x180.png" />
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 ```
 
-_Browser support note:_ SVG favicons work in all major browsers today. Safari will add support
-starting with iOS 26/macOS Safari (planned for autumn 2025). Keep the PNG fallback until then.
+Chrome, Edge, Firefox and [Safari 26 or later](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/)
+support SVG favicons. Add a PNG favicon fallback if you need to support older versions of Safari.
 
 ### .nojekyll
 
