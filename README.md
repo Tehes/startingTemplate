@@ -15,13 +15,16 @@ design, caching for offline support (if used as a PWA), and basic asset manageme
 - **Icons**: The template includes separate SVG placeholders for the browser favicon and app icon,
   plus two PNG sizes of the app icon.
 
-## Optional: Server-side Endpoints via Deno Deploy
+## Optional Backend
 
-This template optionally supports server-side or edge endpoints using **Deno Deploy**.
+Use **Cloudflare Workers** for new backends. Existing projects on **Deno Deploy** are migrating
+gradually. GitHub Pages serves the frontend. The backend lives in the same repository and is
+deployed separately.
 
-- Endpoints live in `api/main.js`.
-- All code (frontend + API) resides in the same GitHub Pages repository.
-- Client-side code and Deno-specific code are strictly separated.
+- The included [`api/main.js`](api/main.js) is a Deno example using `Deno.serve()`. For Cloudflare,
+  replace that entry point with a Worker module that exports a default object with a
+  `fetch(request, env)` handler. Configure the Worker and any bindings for your project.
+- Keep runtime-specific code in `api/` and browser code in `js/`.
 - If you don’t need server-side functionality, you can simply ignore or remove the `api/` folder.
 
 ## Structure
@@ -34,7 +37,7 @@ This template optionally supports server-side or edge endpoints using **Deno Dep
 │   ├── app.js         # Main JavaScript, includes initialization and SW configuration
 │   └── service-worker-manager.js # Browser-side SW registration and cleanup
 ├── api/
-│   └── main.js        # Optional server-side endpoints (Deno Deploy)
+│   └── main.js        # Optional backend entry point (Deno example)
 ├── data/              # Optional static data (JSON, lookups, seeds)
 ├── icons/             # Application icons / favicons
 ├── svg/               # UI SVG icons

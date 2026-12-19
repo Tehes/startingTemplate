@@ -28,7 +28,8 @@ It is binding. When in doubt, choose the most conservative option and change les
 - **JavaScript:** Vanilla JS only
   - ES Modules allowed and preferred where already used
     - Use `.js` file extensions.
-    - Use relative paths only (`./`, `../`).
+    - Use relative paths (`./`, `../`) for project files.
+    - Import runtime modules such as `cloudflare:workers` only in the matching backend.
     - Do not use bare module specifiers.
 - **No TypeScript**
 - **No new dependencies**
@@ -352,25 +353,25 @@ When making changes, always provide:
 - Development is typically done via:
   - VS Code
   - Local static server (e.g. `http://127.0.0.1:5500`)
-- Deployment targets:
+- Frontend deployment targets:
   - GitHub Pages
   - Sometimes custom domains
 - Do not assume Node.js scripts, CLIs, or build pipelines.
 
 ---
 
-## Deno Usage
+## Backend (Cloudflare Workers and Deno Deploy)
 
-- Deno is used **only** for server-side or edge code (e.g. APIs, endpoints, KV-backed logic).
-- Client-side code runs in the browser and must use Web Platform APIs only.
+- Use **Cloudflare Workers** for new backends. Existing **Deno Deploy** projects are migrating
+  gradually. Keep each project's current runtime unless a migration is explicitly requested.
+- Check the API entry point, deployment configuration and project docs to identify the runtime.
+  A `deno.json` file alone may just configure formatting and linting.
+- For Cloudflare, use the `cf` CLI unless the project has a Wrangler configuration file.
+  Follow the project's deployment instructions and preserve existing bindings.
+- Keep backend code in the same repository as the frontend and deploy it separately.
+  Follow the existing API structure, typically a single entry point at `api/main.js`.
+- Use only Web Platform APIs in browser code. Keep runtime-specific code in the backend.
 - Do not use Node.js-specific APIs (`fs`, `path`, `process`, etc.).
-- Do not mix browser code and Deno-specific code in the same file.
-- Follow the existing project structure to determine whether a file targets browser or Deno.
-- Server-side endpoints are deployed via **Deno Deploy**.
-- Cloud functions live inside the GitHub Pages repository.
-- Endpoints are typically implemented in a single entry file (e.g. `api/main.js`), which Deno Deploy
-  uses to build and expose the API routes.
-- Follow the existing API file structure instead of introducing multiple entry points.
 
 ---
 
