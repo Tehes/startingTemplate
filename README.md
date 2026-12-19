@@ -15,17 +15,24 @@ design, caching for offline support (if used as a PWA), and basic asset manageme
 - **Icons**: The template includes separate SVG placeholders for the browser favicon and app icon,
   plus two PNG sizes of the app icon.
 
-## Optional Backend
+## Optional Backend with Cloudflare Workers
 
-Use **Cloudflare Workers** for new backends. Existing projects on **Deno Deploy** are migrating
-gradually. GitHub Pages serves the frontend. The backend lives in the same repository and is
-deployed separately.
+GitHub Pages serves the frontend. If you need a backend, deploy [`api/main.js`](api/main.js)
+separately as a **Cloudflare Worker** using the `cf` CLI. The template leaves deployment
+configuration to each project. Existing projects on **Deno Deploy** are migrating gradually.
 
-- The included [`api/main.js`](api/main.js) is a Deno example using `Deno.serve()`. For Cloudflare,
-  replace that entry point with a Worker module that exports a default object with a
-  `fetch(request, env)` handler. Configure the Worker and any bindings for your project.
-- Keep runtime-specific code in `api/` and browser code in `js/`.
-- If you don’t need server-side functionality, you can simply ignore or remove the `api/` folder.
+The Worker's `fetch(request)` handler supports `GET /health` and sample `GET` and `POST` routes
+at `/example`. Replace the examples when you add your first endpoint.
+
+Set `APP_ORIGIN` and `DEV_ORIGIN` in `api/main.js` to match your frontend origins. Requests with
+a missing or unlisted `Origin` header return `403`. To check the deployed Worker with the default
+development origin, replace `<worker-url>` with your Worker's base URL and expect `{"ok":true}`.
+
+```sh
+curl -H "Origin: http://127.0.0.1:5500" "<worker-url>/health"
+```
+
+If you don't need a backend, ignore or remove the `api/` folder.
 
 ## Structure
 
@@ -37,7 +44,7 @@ deployed separately.
 │   ├── app.js         # Main JavaScript, includes initialization and SW configuration
 │   └── service-worker-manager.js # Browser-side SW registration and cleanup
 ├── api/
-│   └── main.js        # Optional backend entry point (Deno example)
+│   └── main.js        # Optional Cloudflare Worker entry point
 ├── data/              # Optional static data (JSON, lookups, seeds)
 ├── icons/             # Application icons / favicons
 ├── svg/               # UI SVG icons
